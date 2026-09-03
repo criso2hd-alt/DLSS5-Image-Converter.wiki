@@ -3,6 +3,7 @@
 Runs NVIDIA's DLSS 5 neural renderer over a still image or a video instead of a
 game frame.
 
+- **[A tour of the app](Tour)** — every feature, with screenshots
 - **[Troubleshooting](Troubleshooting)** — every issue reported so far, with its actual cause
 - **[Downloads](https://github.com/criso2hd-alt/DLSS5-Image-Converter/releases)**
 - **[Source and README](https://github.com/criso2hd-alt/DLSS5-Image-Converter)**
