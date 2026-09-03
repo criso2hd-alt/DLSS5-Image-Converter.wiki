@@ -1,6 +1,7 @@
-# DLSS 5 Image Converter
+# DLSS 5 Image & Video Converter
 
-Runs NVIDIA's DLSS 5 neural renderer over a still image instead of a game frame.
+Runs NVIDIA's DLSS 5 neural renderer over a still image or a video instead of a
+game frame.
 
 - **[Troubleshooting](Troubleshooting)** — every issue reported so far, with its actual cause
 - **[Downloads](https://github.com/criso2hd-alt/DLSS5-Image-Converter/releases)**
@@ -46,6 +47,10 @@ asks for an output size separately.
 pass changes the image at all, so leaving it on the default is a real choice
 made blind. The button next to Difference runs both and shows them side by side
 with locked zoom and pan.
+
+**Video.** The Video tab converts a whole clip and keeps its audio. Each
+frame is an independent conversion, so it stays stable, and it exports H.264/MP4
+(hardware-encoded) that any editor takes.
 
 **HDR.** `.jxr` from Xbox Game Bar or NVIDIA capture opens directly, and the
 whole pipeline stays in linear light — highlights survive through DLSS and come
