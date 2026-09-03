@@ -22,10 +22,9 @@ produce the same symptom.
 the cause on an RTX 5070 — every indicator green, no error, image unchanged.
 Updating it fixed it. `--selftest` prints the version it loaded.
 
-**Second, it may have worked and you cannot see it.** The defaults are gentle:
-Intensity 0.65 out of a possible 2.00. On a render that already looks
-photographic, a real change of a few percent is genuinely invisible side by
-side.
+**Second, it may have worked and you cannot see it.** The defaults sit at 1.0
+of a possible 2.00 — visible on most content, but on a render that is already
+photographic even a real change can be hard to spot side by side.
 
 Click **Difference**. It shows what the neural pass changed, amplified, with
 numbers:
@@ -270,6 +269,29 @@ anything specific to that code.
 
 ---
 
+## HDR: highlights come back dimmer than they should
+
+**Update `renodx-dlss5.addon64`.** The add-on version changes this measurably.
+Measured here on one machine, same code, same input, same GPU — an HDR plate
+with a highlight at 8.0x diffuse white:
+
+```
+newer add-on (1,732,608 bytes)   peak 7.77x   highlight preserved
+older add-on (1,703,424 bytes)   peak 4.59x   highlight crushed to 57%
+```
+
+Ordinary SDR photos measured identical between the two, so this is specifically
+an HDR difference — and it is invisible unless you go looking, because both
+results are plausible pictures.
+
+`--selftest` prints the peak its own HDR round trip came back with, and the
+add-on's version string, so you can see which build you are on.
+
+**Click "Find my DLSS files…"** to pick up the newest add-on on your disk; it
+always prefers the freshest one it can find, wherever it lives.
+
+---
+
 ## HDR: my .jxr will not open / the result looks flat
 
 `.jxr` is decoded by Windows' own imaging codecs. `--selftest` proves they work
@@ -294,6 +316,37 @@ The status bar after a conversion says which happened.
 **PNG from an HDR result is tone mapped, not clipped.** Clipping is what turns a
 bright sky into a flat white shape. If you want the range, save `.jxr` or `.exr`
 — those are offered first when the result is HDR.
+
+---
+
+## Windows Security flags it as Trojan:Win32/Wacatac.C!ml
+
+A false positive. The `!ml` on the end means it is Microsoft Defender's
+*machine-learning guess*, not a signature match of known malware — and Wacatac
+is the single most common false positive for apps built with PyInstaller, which
+this is. A scan on VirusTotal shows the file clean across the other engines; if
+it were really malware they would not stay quiet.
+
+Why this app in particular trips it:
+
+- it is an **unsigned** PyInstaller executable, and unsigned binaries built with
+  a shared bootloader are exactly what the heuristic is nervous about;
+- it **downloads** components on first run (PyTorch, the video codec) and
+  **launches a second process** (the DLSS harness) — all legitimate, but it
+  pattern-matches "downloader that starts things".
+
+**If you downloaded it from the Releases page here, it is safe to choose "Allow
+on device".** Confirm you have the genuine file first by checking its hash
+against the one on the release, which no tampered copy could match:
+
+```powershell
+Get-FileHash .\DLSS5Converter.exe        # compare to the SHA-256 on the release
+```
+
+**Reporting it helps everyone.** If you would rather it just stop happening,
+the fix is on the developer's side: submitting the file to Microsoft as an
+incorrect detection at <https://www.microsoft.com/en-us/wdsi/filesubmission>
+gets the model corrected, usually within a day or two, for all users at once.
 
 ---
 
