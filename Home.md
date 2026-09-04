@@ -5,6 +5,7 @@ game frame.
 
 - **[A tour of the app](Tour)** — every feature, with screenshots
 - **[Troubleshooting](Troubleshooting)** — every issue reported so far, with its actual cause
+- **[Security & transparency](Security)** — the antivirus warnings and registry questions, answered
 - **[Downloads](https://github.com/criso2hd-alt/DLSS5-Image-Converter/releases)**
 - **[Source and README](https://github.com/criso2hd-alt/DLSS5-Image-Converter)**
 
