@@ -65,6 +65,27 @@ Depth estimation runs, DLSS cannot, and no driver update changes that.
 
 ---
 
+## Two GPUs: SHARP or the 3D view goes black, or the wrong GPU is shown
+
+On a PC with two GPUs (a laptop with an external card, say), versions before
+0.4.4 could run DLSS on one card while SHARP, the background fill and the 3D
+view loaded onto the other, ran out of its memory and rendered black. Update to
+0.4.4 or later.
+
+From 0.4.4 the app's own GPU work follows the card DLSS runs on. To choose it
+yourself, open **Settings > DLSS runtime > GPU for 3D and AI models**, pick the
+card, and restart the app. The GPU readout in the top right shows the card in
+use. The option only appears when there is more than one GPU.
+
+![The GPU picker in Settings](https://raw.githubusercontent.com/criso2hd-alt/DLSS5-Image-Converter/main/app_images_examples/gpu_picker.png)
+
+**DLSS itself** cannot be moved from inside the app, because NGX refuses a
+device created on an explicitly chosen adapter. It uses whichever GPU Windows
+gives the app: open **Windows Settings > System > Display > Graphics**, find
+`DLSS5Converter.exe` (**Add desktop app** and browse to it if it is not
+listed), choose your GPU, and restart the app. Settings > Check runtime then
+shows it on the `adapter:` line.
+
 ## `dlssnr_module_loaded: 0` with everything else `1`
 
 The file is present and found — the add-on **refused** it. Its own message:
